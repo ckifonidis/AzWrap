@@ -26,7 +26,7 @@ import azure.mgmt.resource.subscriptions.models as azsbm
 from azure.mgmt.search import SearchManagementClient
 import azure.mgmt.search.models as azsrm
 import azure.search.documents as azsd
-from azure.search.documents.models import VectorizedQuery, VectorizableTextQuery, QueryType
+from azure.search.documents.models import VectorizedQuery, VectorizableTextQuery, QueryType, IndexingResult
 from azure.search.documents.indexes.models import (
     SearchIndexer,
     IndexingParameters,
@@ -3474,7 +3474,7 @@ class SearchIndex:
         print(f"Successfully processed {succeeded_count}/{document_count} documents from  index '{index_name}'")
         return (succeeded_count, document_count)
 
-    def upload_rows( self, documents: List[Dict[str, Any]], index_name: Optional[str] = None ) -> List[azsd._generated.models.IndexingResult]:
+    def upload_rows( self, documents: List[Dict[str, Any]], index_name: Optional[str] = None ) -> List[IndexingResult]:
         """
         Upload documents to an Azure AI Search index
         
